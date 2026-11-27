@@ -1,0 +1,33 @@
+@model IEnumerable<ShoppingWeb.Models.SanPham>
+
+@{
+    ViewData["Title"] = "Danh sách sản phẩm";
+}
+
+<h1 class="text-primary">Danh sách sản phẩm</h1>
+
+<p>ShoppingWeb - GitHub Actions</p>
+<p>Phiên bản: 1.0</p>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>Mã</th>
+            <th>Tên sản phẩm</th>
+            <th>Giá</th>
+            <th>Danh mục</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Ma</td>
+                <td>@item.Ten</td>
+                <td>@(item.Gia?.ToString("N0")) VNĐ</td>
+                <td>@item.DanhMuc?.Ten</td>
+            </tr>
+        }
+    </tbody>
+</table>
